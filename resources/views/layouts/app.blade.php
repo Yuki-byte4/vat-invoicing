@@ -1,36 +1,38 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAT Invoicing</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 min-h-screen">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+<nav class="bg-white shadow mb-6">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap gap-4 items-center justify-between">
+        <span class="font-bold text-lg text-gray-800">VAT Invoicing</span>
+        <div class="flex flex-wrap gap-3 text-sm">
+            <a href="{{ route('invoices.index') }}" class="text-gray-600 hover:text-gray-900">Invoices</a>
+            <a href="{{ route('buyers.index') }}" class="text-gray-600 hover:text-gray-900">Buyers</a>
+            <a href="{{ route('reports.index') }}" class="text-gray-600 hover:text-gray-900">Reports</a>
+            <a href="{{ route('settings.edit') }}" class="text-gray-600 hover:text-gray-900">Company</a>
+            <a href="{{ route('vat.edit') }}" class="text-gray-600 hover:text-gray-900">VAT Rate</a>
+            <form method="POST" action="{{ route('logout') }}" class="inline">
+                @csrf
+                <button class="text-red-500 hover:text-red-700">Logout</button>
+            </form>
         </div>
-    </body>
+    </div>
+</nav>
+
+<div class="max-w-6xl mx-auto px-4 pb-10">
+    @if(session('success'))
+        <div class="mb-4 bg-green-100 border border-green-300 text-green-800 px-4 py-2 rounded">
+            {{ session('success') }}
+        </div>
+    @endif
+    @yield('content')
+</div>
+
+</body>
 </html>
